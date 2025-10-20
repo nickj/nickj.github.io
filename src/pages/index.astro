@@ -1,0 +1,378 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const personalInfo = {
+  name: "Nick Johnson",
+  title: "Full Stack Developer & Designer",
+  bio: "Passionate about building beautiful, user-friendly web applications. I love working with modern technologies and solving complex problems.",
+  email: "nick@example.com",
+  location: "San Francisco, CA",
+  social: {
+    github: "https://github.com/nickj",
+    linkedin: "https://linkedin.com/in/nickjohnson",
+    twitter: "https://twitter.com/nickj",
+  }
+};
+
+const skills = [
+  { category: "Frontend", items: ["React", "TypeScript", "Astro", "Tailwind CSS", "Vue.js"] },
+  { category: "Backend", items: ["Node.js", "Python", "PostgreSQL", "GraphQL", "REST APIs"] },
+  { category: "Tools", items: ["Git", "Docker", "AWS", "CI/CD", "Figma"] },
+];
+
+const projects = [
+  {
+    title: "E-commerce Platform",
+    description: "A full-featured online shopping platform with cart, checkout, and payment integration.",
+    tech: ["React", "Node.js", "Stripe", "MongoDB"],
+    link: "https://github.com/nickj/ecommerce-platform",
+  },
+  {
+    title: "Task Management App",
+    description: "Collaborative task management tool with real-time updates and team features.",
+    tech: ["Vue.js", "Firebase", "Tailwind CSS"],
+    link: "https://github.com/nickj/task-manager",
+  },
+  {
+    title: "Weather Dashboard",
+    description: "Beautiful weather dashboard with forecasts, maps, and historical data visualization.",
+    tech: ["Astro", "TypeScript", "D3.js", "OpenWeather API"],
+    link: "https://github.com/nickj/weather-dashboard",
+  },
+];
+---
+
+<Layout title={`${personalInfo.name} - ${personalInfo.title}`} description={personalInfo.bio}>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Hi, I'm <span class="gradient-text">{personalInfo.name}</span></h1>
+          <p class="hero-title">{personalInfo.title}</p>
+          <p class="hero-bio">{personalInfo.bio}</p>
+          <div class="social-links">
+            <a href={personalInfo.social.github} target="_blank" rel="noopener noreferrer" class="social-link">
+              GitHub
+            </a>
+            <a href={personalInfo.social.linkedin} target="_blank" rel="noopener noreferrer" class="social-link">
+              LinkedIn
+            </a>
+            <a href={personalInfo.social.twitter} target="_blank" rel="noopener noreferrer" class="social-link">
+              Twitter
+            </a>
+            <a href={`mailto:${personalInfo.email}`} class="social-link">
+              Email
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Skills & Technologies</h2>
+        <div class="skills-grid">
+          {skills.map((skillGroup) => (
+            <div class="skill-card">
+              <h3 class="skill-category">{skillGroup.category}</h3>
+              <ul class="skill-list">
+                {skillGroup.items.map((skill) => (
+                  <li class="skill-item">{skill}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+          {projects.map((project) => (
+            <article class="project-card">
+              <h3 class="project-title">{project.title}</h3>
+              <p class="project-description">{project.description}</p>
+              <div class="project-tech">
+                {project.tech.map((tech) => (
+                  <span class="tech-tag">{tech}</span>
+                ))}
+              </div>
+              <a href={project.link} target="_blank" rel="noopener noreferrer" class="project-link">
+                View Project →
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section">
+      <div class="container">
+        <div class="contact-card">
+          <h2 class="section-title">Let's Connect</h2>
+          <p class="contact-text">
+            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+          </p>
+          <div class="contact-info">
+            <a href={`mailto:${personalInfo.email}`} class="contact-button">
+              Get In Touch
+            </a>
+            <p class="location">{personalInfo.location}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; {new Date().getFullYear()} {personalInfo.name}. Built with Astro.</p>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Hero Section */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+  }
+
+  .hero-content {
+    padding: 2rem 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #fff 0%, #f0e6ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title {
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+  }
+
+  .hero-bio {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0.85;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .social-link {
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+
+  .social-link:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+    color: white;
+  }
+
+  /* Sections */
+  .section {
+    padding: 5rem 0;
+  }
+
+  .section-alt {
+    background: var(--color-bg-secondary);
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 3rem;
+    text-align: center;
+    color: var(--color-text);
+  }
+
+  /* Skills Section */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .skill-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .skill-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  .skill-category {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-primary);
+  }
+
+  .skill-list {
+    list-style: none;
+  }
+
+  .skill-item {
+    padding: 0.5rem 0;
+    color: var(--color-text-light);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .skill-item:last-child {
+    border-bottom: none;
+  }
+
+  /* Projects Section */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+
+  .project-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  .project-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-text);
+  }
+
+  .project-description {
+    color: var(--color-text-light);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tech-tag {
+    padding: 0.25rem 0.75rem;
+    background: var(--color-bg-secondary);
+    border-radius: 20px;
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+  }
+
+  .project-link {
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* Contact Section */
+  .contact-card {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .contact-text {
+    font-size: 1.125rem;
+    color: var(--color-text-light);
+    margin-bottom: 2rem;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .contact-button {
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1.125rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: inline-block;
+  }
+
+  .contact-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
+    color: white;
+  }
+
+  .location {
+    color: var(--color-text-light);
+  }
+
+  /* Footer */
+  .footer {
+    padding: 2rem 0;
+    text-align: center;
+    background: var(--color-text);
+    color: white;
+  }
+
+  .footer p {
+    opacity: 0.8;
+  }
+</style>
