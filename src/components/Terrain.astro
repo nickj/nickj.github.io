@@ -1,0 +1,61 @@
+---
+const { studio = false } = Astro.props;
+---
+<figure>
+  <svg id="terrain" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" role="img" aria-label="Green contour lines against an orange sun">
+    <circle cx="435" cy="125" r="108" fill="#ff602c" />
+    <g fill="none" stroke="#15453c" stroke-width="1.6"></g>
+  </svg>
+  <figcaption>
+    <button id="shuffle" hidden><span aria-hidden="true">↻</span> New terrain</button>
+    {studio && <button hidden id="save">Save SVG ↓</button>}
+  </figcaption>
+</figure>
+<script>
+  const svg = document.querySelector<SVGSVGElement>('#terrain')!;
+  const lines = svg.querySelector('g')!;
+  const shuffle = document.querySelector<HTMLButtonElement>('#shuffle')!;
+  const save = document.querySelector<HTMLButtonElement>('#save');
+  const { sin, cos, PI } = Math;
+
+  function draw(phase: number) {
+    lines.replaceChildren();
+    for (let i = 0; i < 46; i++) {
+      const t = i / 46;
+      const path = document.createElementNS(svg.namespaceURI, 'path');
+      const points = [];
+      for (let j = 0; j < 360; j++) {
+        const a = j * PI / 180;
+        const ripple = 0.14 * sin(3*a + phase) + 0.08 * cos(5*a - phase) + 0.04 * sin(8*a + phase);
+        const r = (1 - t) * (1 + ripple * (1 - t) + 0.12 * t * sin(4*a + phase));
+        const x = 276 + 208 * r * cos(a) + 52 * t;
+        const y = 258 + 178 * r * sin(a) + 28 * sin(PI * t);
+        points.push(`${x.toFixed(2)},${y.toFixed(2)}`);
+      }
+      path.setAttribute('d', `M${points.join(' ')}Z`);
+      lines.append(path);
+    }
+  }
+  draw(1.8);
+  shuffle.hidden = false;
+  shuffle.onclick = () => draw(Math.random() * 2 * PI);
+  if (save) {
+    save.hidden = false;
+    save.onclick = () => {
+      const file = new Blob([new XMLSerializer().serializeToString(svg)], {type:'image/svg+xml'});
+      const link = document.createElement('a');
+      link.download = 'terrain.svg';
+      link.href = URL.createObjectURL(file);
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    };
+  }
+</script>
+<style>
+  figure { margin:0; }
+  svg { width:100%; display:block; }
+  figcaption { display:flex; justify-content:center; gap:12px; }
+  button { font:13px var(--mono); padding:10px 16px; border-radius:30px; background:none; color:inherit; border:1px solid #79877b; cursor:pointer; }
+  button:hover { color:var(--paper); background:var(--ink); }
+  span { font:18px/1 Arial; vertical-align:middle; }
+</style>

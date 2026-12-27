@@ -1,0 +1,12 @@
+---
+import Layout from './Layout.astro';
+const {title, description, date} = Astro.props.frontmatter;
+---
+<Layout title={title} description={description}>
+  <article>
+    <a href="/#posts">← Technical posts</a>
+    <h1>{title}</h1>
+    <time datetime={date}>{date}</time>
+    <slot />
+  </article>
+</Layout>

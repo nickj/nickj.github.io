@@ -1,62 +1,41 @@
 ---
-interface Props {
-  title: string;
-  description?: string;
-}
-
-const { title, description = "Personal landing page" } = Astro.props;
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="description" content={description} />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" />
+    <title>{title} — nickj</title>
   </head>
   <body>
-    <slot />
+    <header>
+      <a class="logo" href="/">nickj<span>.</span></a>
+      <nav><a href="/#projects">Projects</a><a href="/#posts">Posts</a><a href="https://github.com/nickj">GitHub ↗</a></nav>
+    </header>
+    <main><slot /></main>
   </body>
 </html>
-
 <style is:global>
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  :root {
-    --color-primary: #3b82f6;
-    --color-secondary: #8b5cf6;
-    --color-text: #1f2937;
-    --color-text-light: #6b7280;
-    --color-bg: #ffffff;
-    --color-bg-secondary: #f9fafb;
-    --color-border: #e5e7eb;
-  }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    line-height: 1.6;
-    color: var(--color-text);
-    background: var(--color-bg);
-  }
-
-  a {
-    color: var(--color-primary);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  a:hover {
-    color: var(--color-secondary);
-  }
-
-  h1, h2, h3 {
-    line-height: 1.2;
-  }
+  :root { --paper:#f7f5ed; --ink:#172d28; --mono:ui-monospace,'Courier New',monospace; }
+  body { background:var(--paper); color:var(--ink); font:18px/1.55 Arial,sans-serif; width:min(90%,1140px); margin:0 auto 5rem; }
+  header,nav { display:flex; align-items:center; justify-content:space-between; gap:clamp(14px,3vw,38px); }
+  header { padding:22px 0; border-bottom:1px solid; }
+  nav { font:clamp(12px,2vw,15px) var(--mono); }
+  a { color:inherit; text-underline-offset:4px; }
+  header a { text-decoration:none; }
+  a:hover { color:#ad3711; }
+  .logo { font:bold 30px Arial; letter-spacing:-2px; }
+  .logo span { color:#f05222; }
+  h1,h2 { font:normal clamp(42px,6vw,72px)/1 Georgia,serif; letter-spacing:-.055em; margin:0; }
+  h2 { font-size:36px; }
+  article { max-width:680px; margin:5vw auto; }
+  article h1 { margin:32px 0; }
+  article h2 { margin-top:2em; }
+  article pre { padding:18px; overflow:auto; font-size:15px; }
+  article>a { font:14px var(--mono); }
 </style>
